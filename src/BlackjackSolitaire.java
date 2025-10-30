@@ -67,7 +67,6 @@ public class BlackjackSolitaire {
                     if (state[i][j].equals(String.valueOf(position))) {
                         state[i][j] = current;
                         filled++;
-                        System.out.println("Card placed at spot " + position + " (" + filled + "/16 filled)");
                         found = true;
                         current = currentCard.singleCard();
                         break;
@@ -78,10 +77,10 @@ public class BlackjackSolitaire {
                 }
             }
             if (!found) {
-                System.out.println("That spot is already filled. Try again.");
+                System.out.println("That spot is already filled.");
             }
         }
-        System.out.println("All 16 spots are filled! Game over.");
+        System.out.println("All 16 spots are filled!");
         return state;
     }
 
@@ -96,10 +95,7 @@ public class BlackjackSolitaire {
 
     public static void play(){
         Card myCard = new Card();
-        myCard.singleCard();
-        System.out.println(myCard.singleCard());
         BlackjackSolitaire  display = new  BlackjackSolitaire ();
-        display.showBoard();
         display.changeState();
         display.showBoard();
         finalScores fs = new finalScores(display);

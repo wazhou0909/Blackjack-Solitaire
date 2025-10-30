@@ -1,12 +1,3 @@
-import java.util.Arrays;
-
-public class BlackjackSolitaireRunner {
-    public static void main(String[] args) {
-        BlackjackSolitaire bjs = new BlackjackSolitaire();
-        bjs.play();
-    }
-}
-
 /*
 1: Display the initial state of the game.
 2: draw a card
@@ -24,6 +15,14 @@ public class BlackjackSolitaireRunner {
     - display a final message that includes the score of your table as well as a general notification that the game is over
     - "Game over! You scored 30 points."
 */
+
+public class BlackjackSolitaireRunner {
+    public static void main(String[] args) {
+        BlackjackSolitaire bjs = new BlackjackSolitaire();
+        bjs.play();
+    }
+}
+
 
 
 

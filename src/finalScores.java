@@ -77,7 +77,7 @@ public class finalScores {
         for (int i = 0; i < allSums.length; i++) {
             totalPoints += scoreFromTable(allSums[i], cardCounts[i]);
         }
-        System.out.println("Total points = " + totalPoints);
+        System.out.println("Game over! You scored "+ totalPoints +  "points. " );
         return totalPoints;
     }
 }
