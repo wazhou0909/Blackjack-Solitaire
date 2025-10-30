@@ -3,7 +3,11 @@ import java.util.Scanner;
 
 public class BlackjackSolitaire {
     public String[][] state = new String[4][5];
+    Deck deck = new Deck();
+    Card currentCard = new Card();
+
     public BlackjackSolitaire() {
+        currentCard.shuffleCard();
         this.state[0][0] = "1";
         this.state[0][1] = "2";
         this.state[0][2] = "3";
@@ -31,13 +35,12 @@ public class BlackjackSolitaire {
 
     int remaining = 4;  // discards left
     int filled = 0;     // number of filled spots (1–16)
-
     public String[][] changeState() {
-        Card currentCard = new Card();
         String current = currentCard.singleCard();
         Scanner inputReader = new Scanner(System.in);
 
         while (filled < 16) {
+            System.out.println("Current card you draw is " + current);
             System.out.println("Where do you want to put your card at?");
             int position = inputReader.nextInt();
 
