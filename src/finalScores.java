@@ -6,25 +6,19 @@ public class finalScores {
     }
 
     public int cardValue(String card) {
-        if (card == null || card.trim().equals("") || card.trim().equals(" ")) return 0;
+        if (card == null || card.trim().equals("") || card.trim().equals(" ")) {
+            return 0;
+        }
         String t = card.trim().toUpperCase();
         if (t.length() > 1 && Character.isLetter(t.charAt(t.length() - 1))) {
             t = t.substring(0, t.length() - 1);
         }
-
-        switch (t) {
-            case "J":
-            case "Q":
-            case "K":
-                return 10;
-            case "A":
-                return 11; // handle ace later
-            default:
-                try {
-                    return Integer.parseInt(t);
-                } catch (NumberFormatException e) {
-                    return 0;
-                }
+        if (t.equals("J") || t.equals("Q") || t.equals("K")) {
+            return 10;
+        } else if (t.equals("A")) {
+            return 11;
+        }else{
+            return Integer.parseInt(t);
         }
     }
 
@@ -84,7 +78,6 @@ public class finalScores {
             totalPoints += scoreFromTable(allSums[i], cardCounts[i]);
         }
         System.out.println("Total points = " + totalPoints);
-
         return totalPoints;
     }
 }

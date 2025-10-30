@@ -40,6 +40,7 @@ public class BlackjackSolitaire {
         Scanner inputReader = new Scanner(System.in);
 
         while (filled < 16) {
+            showBoard();
             System.out.println("Current card you draw is " + current);
             System.out.println("Where do you want to put your card at?");
             int position = inputReader.nextInt();
@@ -84,18 +85,25 @@ public class BlackjackSolitaire {
         return state;
     }
 
+    public void showBoard() {
+        for (int i = 0; i < state.length; i++) {
+            for (int j = 0; j < state[i].length; j++) {
+                System.out.printf("%-4s", this.state[i][j]);
+            }
+            System.out.println();
+        }
+    }
 
     public static void play(){
         Card myCard = new Card();
         myCard.singleCard();
         System.out.println(myCard.singleCard());
         BlackjackSolitaire  display = new  BlackjackSolitaire ();
-        System.out.println(Arrays.deepToString(display.displayState()));
+        display.showBoard();
         display.changeState();
-        System.out.println(Arrays.deepToString(display.displayState()));
-        finalScores fs = new finalScores(display); // pass the finished game board
-        int result = fs.finalScores();           // now it scores correctly
-        System.out.println("Final result: " + result);
+        display.showBoard();
+        finalScores fs = new finalScores(display);
+        int result = fs.finalScores();
     }
 }
 
