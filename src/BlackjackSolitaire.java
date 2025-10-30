@@ -33,8 +33,8 @@ public class BlackjackSolitaire {
         return state;
     }
 
-    int remaining = 4;  // discards left
-    int filled = 0;     // number of filled spots (1–16)
+    int remaining = 4;
+    int filled = 0;
     public String[][] changeState() {
         String current = currentCard.singleCard();
         Scanner inputReader = new Scanner(System.in);
@@ -65,7 +65,7 @@ public class BlackjackSolitaire {
                 for (int j = 0; j < 5; j++) {
                     if (state[i][j].equals(String.valueOf(position))) {
                         state[i][j] = current;
-                        filled++; // increase filled count
+                        filled++;
                         System.out.println("Card placed at spot " + position + " (" + filled + "/16 filled)");
                         found = true;
                         current = currentCard.singleCard();
@@ -82,6 +82,20 @@ public class BlackjackSolitaire {
         }
         System.out.println("All 16 spots are filled! Game over.");
         return state;
+    }
+
+
+    public static void play(){
+        Card myCard = new Card();
+        myCard.singleCard();
+        System.out.println(myCard.singleCard());
+        BlackjackSolitaire  display = new  BlackjackSolitaire ();
+        System.out.println(Arrays.deepToString(display.displayState()));
+        display.changeState();
+        System.out.println(Arrays.deepToString(display.displayState()));
+        finalScores fs = new finalScores(display); // pass the finished game board
+        int result = fs.finalScores();           // now it scores correctly
+        System.out.println("Final result: " + result);
     }
 }
 

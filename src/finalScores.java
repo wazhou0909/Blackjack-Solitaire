@@ -83,12 +83,8 @@ public class finalScores {
         for (int i = 0; i < allSums.length; i++) {
             totalPoints += scoreFromTable(allSums[i], cardCounts[i]);
         }
-
-        System.out.println("Row sums: " + allSums[0] + ", " + allSums[1] + ", " + allSums[2] + ", " + allSums[3]);
-        System.out.println("Col sums: " + allSums[4] + ", " + allSums[5] + ", " + allSums[6] + ", " + allSums[7] + ", " + allSums[8]);
         System.out.println("Total points = " + totalPoints);
 
         return totalPoints;
     }
-
 }

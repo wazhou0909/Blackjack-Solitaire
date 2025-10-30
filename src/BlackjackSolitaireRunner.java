@@ -1,21 +1,11 @@
 import java.util.Arrays;
 
 public class BlackjackSolitaireRunner {
-    public static void main(String[] args){
-        Card myCard = new Card();
-        myCard.singleCard();
-        System.out.println(myCard.singleCard());
-        BlackjackSolitaire  display = new  BlackjackSolitaire ();
-        System.out.println(Arrays.deepToString(display.displayState()));
-        display.changeState();
-        System.out.println(Arrays.deepToString(display.displayState()));
-        finalScores fs = new finalScores(display); // pass the finished game board
-        int result = fs.finalScores();           // now it scores correctly
-        System.out.println("Final result: " + result);
+    public static void main(String[] args) {
+        BlackjackSolitaire bjs = new BlackjackSolitaire();
+        bjs.play();
     }
 }
-
-
 
 // there will be total of 20 spots need to be filled
 // 4 disp
